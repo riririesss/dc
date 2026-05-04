@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hello babee!!</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #b30000; /* Warna merah gelap sesuai video */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* Halaman Amplop */
+        #envelope-page {
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 200px;
+            margin: 0 auto;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+
+        /* Menu Pilihan */
+        #menu-page {
+            display: none;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+
+        .option-item {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .option-item img {
+            width: 80px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Halaman Konten (Pesan, Bunga, Musik) */
+        .content-page {
+            display: none;
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: #b30000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="envelope-page" onclick="showPage('menu-page')">
+            <h1 style="font-family: cursive;">hello babee!!</h1>
+            <div class="envelope">
+                <img src="depan.jpeg" alt="Envelope" width="150">
+            </div>
+            <p>Click the seal to open</p>
+        </div>
+
+        <div id="menu-page">
+            <h2>These are for you</h2>
+            <div class="options">
+                <div class="option-item" onclick="showPage('message-page')">
+                    <img src="icon_message.jpeg" alt="Message">
+                    <span>Message</span>
+                </div>
+                <div class="option-item" onclick="showPage('about-u-page')">
+                    <img src="icon_ilydc.jpeg" alt="about-u">
+                    <span>about u</span>
+                </div>
+                <div class="option-item" onclick="showPage('music-page')">
+                    <img src="icon_music.jpeg" alt="Music">
+                    <span>Music</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="message-page" class="content-page">
+            <h3>Our Memories</h3>
+            <p>"Hi Babee,
+
+                ​First of all, thanks for everything. Makasii yaa udah mau bareng aku terus sampe sekarang. im so grateful for that. Makasii udah bertahan meskipun aku banyak ngambeknya, sering marah-marah, dan maaf banget kalau aku sering sepelein atau permasalahin hal kecil yang ujungnya bikin kita jadi berantem. Thanks for putting up with me, sayang.
+                
+                ​Bareng aku terus yaa? I hope we never hit a dead end. Aku tau pasti kedepannya bakal jauh lebih banyak hal yang harus kita lewatin, but as long as we're in this together, aku yakin kita bakal baik-baik aja.
+                
+                Just so you know, im always rooting for you from here. All your plans, your goals, and those positive affirmations, im manifesting the best for you, always. You’ve got this, and I’ve got you.
+                
+                I LOVE YOU SO MUCH, BABE!!"</p>
+            <button class="back-btn" onclick="showPage('menu-page')">Back</button>
+        </div>
+
+        <div id="about u-page" class="content-page">
+            <img src="foto_dc.jpeg" width="100">
+            <h3>Sunflower</h3>
+            <p>You are bright and always bring joy! kaya catatan kuliah aku hehe</p>
+            <button class="back-btn" onclick="showPage('menu-page')">Back</button>
+        </div>
+
+        <div id="music-page" class="content-page">
+            <h3>This song reminds me of you</h3>
+            <iframe width="100%" height="150" src="https://youtu.be/X4Abelos_ms?si=a-2C03w2fd-FlnT0"></iframe></iframe>
+            <p>Ten2Five - Hanya UntukMu</p>
+            <button class="back-btn" onclick="showPage('menu-page')">Back</button>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            document.getElementById('envelope-page').style.display = 'none';
+            document.getElementById('menu-page').style.display = 'none';
+            document.getElementById('message-page').style.display = 'none';
+            document.getElementById('about-u-page').style.display = 'none';
+            document.getElementById('music-page').style.display = 'none';
+
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
